@@ -1,0 +1,103 @@
+<div class="eqLogic eqLogic-widget proghoraire allowResize allowDisable allow-drag" style="width:220px;min-height:160px;border:#border#;border-radius:#border-radius#;background-color:#background-color#;color:#color#;#style#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-category="#category#" data-tags="#tags#">
+    <style type="text/css">
+    .proghoraire .ph-day {
+        display: inline-block;
+        width: 22px;
+        height: 22px;
+        line-height: 22px;
+        text-align: center;
+        border-radius: 50%;
+        margin-right: 2px;
+        background-color: #555555;
+        color: #999999;
+        font-size: 0.8em;
+    }
+    .proghoraire .ph-day.on {
+        background-color: #4caf50;
+        color: #ffffff;
+        font-weight: bold;
+    }
+    </style>
+    <span class="statusCmd pull-right" style="position:absolute;left:2px;z-index:1030;"></span>
+    <div style="position:absolute;top:4px;right:6px;z-index:1030;">
+        <a class="ph-bt-edit" title="Configurer la programmation"><i class="fas fa-cogs" style="color:#9aa0aa;font-size:0.95em;cursor:pointer;margin-right:7px;"></i></a>
+        <a class="ph-bt-del" title="Supprimer la programmation"><i class="fas fa-trash" style="color:#e74c3c;font-size:0.95em;cursor:pointer;"></i></a>
+    </div>
+    <center>
+        <a href="#eqLink#" style="font-size:1.1em;#hideEqLogicName#">#name_display#</a>
+    </center>
+    <div style="padding:6px 8px;text-align:center;">
+        <div>
+            <span class="label label-default ph-etat" style="font-size:0.9em;">--</span>
+        </div>
+        <div style="margin-top:5px;">
+            <span class="ph-days"></span>
+        </div>
+        <div style="margin-top:5px;font-size:0.85em;">
+            <i class="fas fa-clock"></i> <span class="ph-hours">--:--</span>
+        </div>
+        <div style="margin-top:3px;font-size:0.85em;">
+            <i class="fas fa-forward"></i> <span class="ph-next">--:--</span>
+        </div>
+        <div style="margin-top:8px;">
+            <a class="btn btn-success btn-xs ph-bt-start" title="Exécuter les actions de début"><i class="fas fa-play"></i> Test début</a>
+            <a class="btn btn-danger btn-xs ph-bt-stop" title="Exécuter les actions de fin"><i class="fas fa-stop"></i> Test fin</a>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var tile = jQuery('.eqLogic[data-eqLogic_uid=#uid#]');
+            function phRefreshTile() {
+                jQuery.post('plugins/proghoraire/core/php/proghoraire.ajax.php', {action: 'getEtat', id: #id#, ajax: 1}, function (res) {
+                    if (res.state === 'ok') {
+                        var r = res.result;
+                        if (r.enable != 1) {
+                            tile.find('.ph-etat').attr('class', 'label label-warning ph-etat').text('DESACTIVE');
+                        } else if (r.etat == 1) {
+                            tile.find('.ph-etat').attr('class', 'label label-success ph-etat').text('ACTIF');
+                        } else {
+                            tile.find('.ph-etat').attr('class', 'label label-default ph-etat').text('REPOS');
+                        }
+                        var joursFr = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+                        var jours = r.jours || [];
+                        var html = '';
+                        for (var i = 1; i <= 7; i++) {
+                            html += '<span class="ph-day' + (jours.indexOf(i) !== -1 ? ' on' : '') + '">' + joursFr[i - 1] + '</span>';
+                        }
+                        tile.find('.ph-days').html(html);
+                        tile.find('.ph-hours').text((r.heure_debut || '--:--') + ' \u2192 ' + (r.heure_fin || '--:--'));
+                        tile.find('.ph-next').text(r.next && r.next !== '' ? r.next : '-');
+                    }
+                }, 'json');
+            }
+            phRefreshTile();
+            if (jeedom.cmd.update['#cmd_etat_id#'] === undefined) {
+                jeedom.cmd.update['#cmd_etat_id#'] = function () {
+                    phRefreshTile();
+                };
+            }
+            tile.find('.ph-bt-edit').on('click', function () {
+                window.location.href = 'index.php?v=d&m=proghoraire&p=proghoraire';
+            });
+            tile.find('.ph-bt-del').on('click', function () {
+                if (confirm('Supprimer cette programmation ?')) {
+                    jQuery.post('plugins/proghoraire/core/php/proghoraire.ajax.php', {action: 'remove', id: #id#, ajax: 1}, function (res) {
+                        if (res.state === 'ok') {
+                            window.location.reload();
+                        } else {
+                            alert(res.result || 'Erreur');
+                        }
+                    }, 'json');
+                }
+            });
+            tile.find('.ph-bt-start').on('click', function () {
+                jeedom.cmd.execute({id: '#cmd_demarrer_id#'});
+                setTimeout(phRefreshTile, 3000);
+            });
+            tile.find('.ph-bt-stop').on('click', function () {
+                jeedom.cmd.execute({id: '#cmd_arreter_id#'});
+                setTimeout(phRefreshTile, 3000);
+            });
+        })();
+    </script>
+</div>

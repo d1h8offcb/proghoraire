@@ -1,0 +1,15 @@
+{
+    "id": "proghoraire",
+    "name": "Prog Horaire",
+    "description": "Programmateur simple : choix des jours de fonctionnement, heure de début, heure de fin, action au début et action à la fin.",
+    "utilisation": "Créez un équipement par programmation. Sélectionnez les jours, l'heure de début et l'heure de fin, puis choisissez les commandes à exécuter au début et à la fin. La vérification se fait toutes les minutes automatiquement.",
+    "licence": "AGPL",
+    "author": "d1h8offcb",
+    "version": "1.4.2",
+    "require": "4.2",
+    "category": "programming",
+    "hasOwnDeamon": 0,
+    "maxDependancyInstallTime": 0,
+    "changelog": "docs/#language#/changelog.html",
+    "documentation": "docs/#language#/index.html"
+}

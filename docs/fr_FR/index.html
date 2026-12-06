@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prog Horaire - Documentation</title>
+</head>
+<body>
+    <h1>Prog Horaire</h1>
+
+    <h2>Présentation</h2>
+    <p>Plugin simple de programmation horaire. Chaque programmation permet de définir :</p>
+    <ul>
+        <li>les jours de fonctionnement (lundi à dimanche),</li>
+        <li>l'heure de début,</li>
+        <li>l'heure de fin,</li>
+        <li>les actions à exécuter au début de la plage,</li>
+        <li>les actions à exécuter à la fin de la plage.</li>
+    </ul>
+    <p>Le plugin est vérifié automatiquement par Jeedom toutes les minutes.</p>
+
+    <h2>Installation</h2>
+    <ol>
+        <li>Copiez le dossier <code>proghoraire</code> dans le répertoire <code>plugins/</code> de votre Jeedom (par SFTP/SSH, ex : <code>/var/www/html/plugins/</code>).</li>
+        <li>Assurez-vous des bons droits : <code>chown -R www-data:www-data /var/www/html/plugins/proghoraire</code></li>
+        <li>Dans Jeedom : Plugins &rarr; Gestion des plugins, le plugin apparaît, activez-le.</li>
+    </ol>
+
+    <h2>Utilisation</h2>
+    <ol>
+        <li>Ouvrez le plugin (Plugins &rarr; Programmation &rarr; Prog Horaire).</li>
+        <li>Cliquez sur « Ajouter une programmation ».</li>
+        <li>Renseignez le nom, l'objet parent, les jours, l'heure de début et l'heure de fin.</li>
+        <li>Ajoutez les commandes à exécuter au début et à la fin (une ou plusieurs par plage).</li>
+        <li>Enregistrez. Les boutons « Début » et « Fin » sur la tuile permettent de tester immédiatement les actions.</li>
+    </ol>
+
+    <h2>Commandes créées</h2>
+    <ul>
+        <li><b>Actif</b> (info binaire) : 1 si l'heure courante est dans une plage planifiée.</li>
+        <li><b>Prochaine exécution</b> (info texte) : prochaine fois où les actions de début s'exécuteront.</li>
+        <li><b>Démarrer</b> (action) : exécute manuellement les actions de début.</li>
+        <li><b>Arrêter</b> (action) : exécute manuellement les actions de fin.</li>
+    </ul>
+
+    <h2>Notes importantes</h2>
+    <ul>
+        <li><b>Plage traversant minuit</b> : si l'heure de fin est antérieure à l'heure de début (ex : 22:00 &rarr; 06:00), la plage se poursuit la nuit : les actions de fin s'exécutent le lendemain matin.</li>
+        <li><b>Valeurs des commandes</b> : pour une commande de type curseur, indiquez la valeur (ex : 70) ; pour une couleur, ex : <code>#FF0000</code> ; pour un message, le texte à envoyer.</li>
+        <li><b>Fiabilité</b> : le déclenchement se fait à la minute exacte. Si votre Jeedom est hors ligne à l'heure prévue, l'exécution est manquée (pas de rattrapage).</li>
+        <li><b>Logs</b> : activez le niveau « Info » du plugin (Plugins &rarr; Gestion des plugins &rarr; Prog Horaire &rarr; Debug) pour suivre les déclenchements.</li>
+    </ul>
+</body>
+</html>

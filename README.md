@@ -4,7 +4,7 @@
 
 Plugins → Gestion des plugins → Ajouter depuis une autre source → **GitHub**
 - ID logique du plugin : `proghoraire`
-- Dépôt GitHub : `d1h8offcb/proghoraire-`
+- Dépôt GitHub : `d1h8offcb/proghoraire`
 
 Mises à jour : Plugins → Gestion des plugins → « Vérifier les mises à jour ». (plugin Jeedom)
 
